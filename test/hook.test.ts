@@ -19,13 +19,17 @@ const REPO = repo();
 type Expected = 'deny' | 'ask' | 'warn' | 'allow';
 
 const bashCases: [string, string, Expected][] = [
-  // row 7b — a journal is never staged
-  ['7b', 'git add PROMPT_HISTORY.md', 'deny'],
+  // row 7b — an untracked journal is never staged. PROMPT_HISTORY.md is tracked
+  // since 2026-12-03 (the template's DECISIONS.md 2026-12-03 "The architecture
+  // folder"), so staging it is allowed.
+  ['7b', 'git add PROMPT_HISTORY.md', 'allow'],
+  ['7b', 'git add architecture/PROMPT_HISTORY.md', 'allow'],
   ['7b', 'git -C /tmp/x add backend/HISTORY.md', 'deny'],
   ['7b', 'git add -f DEVELOPMENT_NOTES.md src/a.ts', 'deny'],
   ['7b', 'git add src/a.ts', 'allow'],
   ['7b', 'cat PROMPT_HISTORY.md', 'allow'],
   ['7b', 'git add PROMPT_HISTORY.md.bak', 'allow'],
+  ['7b', 'git add HISTORY.md.bak', 'allow'],
   // row 52 — `yarn up` is not workspace-scoped
   ['52', 'yarn up eslint', 'deny'],
   ['52', 'yarn workspace backend up vite', 'deny'],
