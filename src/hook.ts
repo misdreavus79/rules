@@ -21,7 +21,7 @@ export interface Verdict {
 
 export const REASONS = {
   journal:
-    'Never `git add` a work journal: PROMPT_HISTORY.md, HISTORY.md and DEVELOPMENT_NOTES.md are gitignored on purpose (~/.claude/CLAUDE.md Git; CLAUDE.md starter contract, untracked by policy).',
+    'Never `git add` an untracked work journal: HISTORY.md and DEVELOPMENT_NOTES.md are gitignored on purpose (~/.claude/CLAUDE.md Git; CLAUDE.md, untracked by policy). PROMPT_HISTORY.md is tracked since 2026-12-03 and is staged like any other file (the template’s DECISIONS.md 2026-12-03 "The architecture folder").',
   yarnUp:
     '`yarn up` rewrites the descriptor in every workspace that declares the package; a one-workspace bump is `yarn workspace <ws> add <pkg>@<range>` (CLAUDE.md: `yarn up` IS NOT WORKSPACE-SCOPED).',
   port: 'This starts a server on a port other than 3000, 1337 or 1338. Check the port first; if it is held, stop and ask, never route around to another port (CLAUDE.md: Working rituals, check its port).',
@@ -111,7 +111,7 @@ function gitSubcommand(words: string[]): { name: string; args: string[] } | null
   return name === undefined ? null : { name, args: words.slice(index + 1) };
 }
 
-const JOURNALS = new Set(['PROMPT_HISTORY.md', 'HISTORY.md', 'DEVELOPMENT_NOTES.md']);
+const JOURNALS = new Set(['HISTORY.md', 'DEVELOPMENT_NOTES.md']);
 
 const TAG_LISTING =
   /^(-l|--list|-n\d*|--contains|--no-contains|--points-at|--merged|--no-merged|--column|--sort|--format|-v|--verify|-d|--delete)(=|$)/;

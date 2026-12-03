@@ -6,7 +6,7 @@ How the machine works in this repository.
   expected reason, commit them, then write the code. A test changes only when the
   behaviour it describes changes, and that needs Eli's approval.
 - Rulings live in the template's `DECISIONS.md`
-  (`~/Work/strapi-mantine-template/DECISIONS.md`). This repository has no
+  (`~/Work/strapi-mantine-template/architecture/DECISIONS.md`). This repository has no
   DECISIONS or ARCHITECTURE file, and the template's five-files rule does not
   apply here: `README.md` says how to use the package, this file says how to work
   on it, `PROMPT_HISTORY.md` (gitignored) says what happened.
