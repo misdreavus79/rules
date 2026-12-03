@@ -17,7 +17,7 @@ in the template's `DECISIONS.md`, not here.
 Consumed by git tag (tags are Eli's):
 
 ```sh
-yarn add -D @eumdesigns/rules@github:misdreavus79/rules#v0.2.0
+yarn add -D @eumdesigns/rules@github:misdreavus79/rules#v0.2.1
 ```
 
 Yarn packs a git dependency with its `prepack` script, so `dist/` is built on
@@ -169,11 +169,11 @@ Copy the two entries of `hooks/claude/settings.json` into the project's
 The hook is additive: the live guard in `~/.claude/hooks` keeps everything it
 blocks today, and no row here repeats it.
 
-| Answer | Rows                                                                                                                                                                                   |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| deny   | 7b `git add` of a journal; 52 `yarn up`; 101b an assignment to `status` or `path`; 110 a write under a repository's top-level `reports/`; 142 `npx vitest`; 174 `git tag` that creates |
-| ask    | 149 an Edit or Write of a test file git already tracks                                                                                                                                 |
-| warn   | 94 a dev server on a port other than 3000/1337/1338; 98 `sleep N` outside a loop; 101 a gate piped without `pipefail`; 113 `gh pr checks --watch`; 127 `mapfile`/`readarray`           |
+| Answer | Rows                                                                                                                                                                                                                |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| deny   | 7b `git add` of `HISTORY.md` or `DEVELOPMENT_NOTES.md`; 52 `yarn up`; 101b an assignment to `status` or `path`; 110 a write under a repository's top-level `reports/`; 142 `npx vitest`; 174 `git tag` that creates |
+| ask    | 149 an Edit or Write of a test file git already tracks                                                                                                                                                              |
+| warn   | 94 a dev server on a port other than 3000/1337/1338; 98 `sleep N` outside a loop; 101 a gate piped without `pipefail`; 113 `gh pr checks --watch`; 127 `mapfile`/`readarray`                                        |
 
 A warning sets no `permissionDecision` (an `allow` would skip the permission
 prompt for the whole command); it returns the reason as `additionalContext` and on
@@ -202,6 +202,14 @@ are unchanged. At error, `explicit-module-boundary-types` also reports an export
 function's argument typed `any`, which `no-explicit-any` already refuses. A
 consumer that raised the three levels itself on v0.1.0 deletes its two override
 entries when it moves to v0.2.0. Nothing else changes.
+
+## What v0.2.1 changes
+
+The Claude Code hook's row 7b no longer refuses a `git add` of
+`PROMPT_HISTORY.md`. The template and the stores track their journal at
+`architecture/PROMPT_HISTORY.md` since 2026-12-03 (the template's DECISIONS.md
+2026-12-03 "The architecture folder"). The row still refuses `HISTORY.md` and
+`DEVELOPMENT_NOTES.md`. Nothing else changes.
 
 ## Development
 
